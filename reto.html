@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Te retaron en Orbiflip</title>
+<meta property="og:title" content="⚔ Te retaron en Orbiflip">
+<meta property="og:description" content="Vence su récord en la misma pista. Su nave fantasma vuela contigo.">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: dark; --neon: #42e6d2; --pink: #ff6ad5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px;
+    background: radial-gradient(circle at 50% 40%, #2a1650, #0b0820 70%); color: #fff; font-family: 'Exo 2', system-ui, sans-serif; text-align: center; }
+  .card { width: min(360px, 100%); padding: 28px 22px; border: 1px solid rgba(66,230,210,.5); border-radius: 18px; background: rgba(10,8,34,.7); }
+  .logo { font-family: Orbitron, sans-serif; font-weight: 900; letter-spacing: 4px; font-size: 26px; margin: 0 0 18px; }
+  .logo span { color: var(--neon); }
+  .tag { font-family: Orbitron, sans-serif; letter-spacing: 3px; color: var(--pink); }
+  .score { font-family: Orbitron, sans-serif; font-weight: 900; font-size: 72px; margin: 6px 0; text-shadow: 0 0 6px #fff; }
+  p { color: #d9d4ff; }
+  a.btn { display: block; margin: 14px 0 0; padding: 16px; border-radius: 12px; font-family: Orbitron, sans-serif; font-weight: 700; letter-spacing: 2px;
+    color: #fff; text-decoration: none; border: 1.5px solid var(--neon); background: linear-gradient(90deg, #26205a, #3a2a7a); }
+  a.alt { border-color: rgba(255,255,255,.35); background: none; font-size: 13px; }
+  small { display: block; margin-top: 16px; color: #a9a3d9; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1 class="logo">ORBI<span>FLIP</span></h1>
+    <div class="tag">TE RETARON</div>
+    <div class="score" id="score">?</div>
+    <p>Vence este récord en <b>la misma pista</b>. La nave fantasma de tu amigo vuela contigo.</p>
+    <a class="btn" id="open" href="#">ACEPTAR RETO</a>
+    <a class="btn alt" id="store" href="https://play.google.com/store/apps/details?id=com.barelyright.orbiflip">Descargar Orbiflip en Google Play</a>
+    <small>¿Aún no tienes el juego? Instálalo y vuelve a tocar el link del reto.</small>
+  </div>
+<script>
+  // El reto viaja en el link (?c=...). Esta página abre la app con orbiflip://reto?c=... o lleva a Google Play.
+  var PKG = 'com.barelyright.orbiflip';
+  var STORE = 'https://play.google.com/store/apps/details?id=' + PKG;
+  var m = /[?#&]c=([0-9A-Za-z._-]+)/.exec(location.href), code = m ? m[1] : '';
+  if (code) { var f = code.split('_'); var sc = parseInt(f[2], 36); if (isFinite(sc)) document.getElementById('score').textContent = sc; }
+  var intent = 'intent://reto?c=' + code + '#Intent;scheme=orbiflip;package=' + PKG + ';S.browser_fallback_url=' + encodeURIComponent(STORE) + ';end';
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  var open = document.getElementById('open');
+  open.href = isAndroid ? intent : STORE;
+  if (isAndroid && code) setTimeout(function () { location.href = intent; }, 400);
+</script>
+</body>
+</html>
